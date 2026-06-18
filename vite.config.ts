@@ -4,6 +4,9 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Unterpfad für GitHub Pages: https://<user>.github.io/smart-shopping-web/
+  // Bei eigenem Hosting (Root-Domain) wieder auf '/' setzen.
+  base: '/smart-shopping-web/',
   // Projekt liegt auf einem Netzlaufwerk (Y:) – dort funktioniert der native
   // Datei-Watcher nicht. Polling macht den Dev-Server stabil.
   server: {
@@ -22,8 +25,6 @@ export default defineConfig({
         theme_color: '#2e7d32',
         background_color: '#ffffff',
         display: 'standalone',
-        start_url: '/',
-        scope: '/',
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
