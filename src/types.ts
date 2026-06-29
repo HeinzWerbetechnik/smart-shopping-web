@@ -89,3 +89,32 @@ export interface ShoppingList {
   items: ListItem[]
   createdAt: string
 }
+
+// --- Preisvergleich (eigene Preis-Datenbank) ---
+
+/** Auswählbare Läden für den Preisvergleich. */
+export const STORES = [
+  'Penny',
+  'Netto',
+  'Rewe',
+  'Aldi',
+  'Lidl',
+  'Edeka',
+  'Kaufland',
+  'dm',
+  'Rossmann',
+  'Sonstiges',
+] as const
+
+export type Store = (typeof STORES)[number]
+
+/** Ein erfasster Preis für ein Produkt in einem bestimmten Laden. */
+export interface PriceEntry {
+  id: string
+  /** normalisierter Produktname (Kleinbuchstaben, getrimmt) als Schlüssel */
+  product: string
+  store: Store
+  price: number
+  /** ISO-Zeitstempel der Erfassung */
+  date: string
+}

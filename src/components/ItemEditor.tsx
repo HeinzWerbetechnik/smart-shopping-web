@@ -10,6 +10,7 @@ import {
   type Priority,
 } from '../types'
 import { useShoppingStore, type ItemDraft } from '../store/useShoppingStore'
+import { PriceComparison } from './PriceComparison'
 
 interface Props {
   listId: string
@@ -152,6 +153,8 @@ export function ItemEditor({ listId, existing, onClose }: Props) {
           />
           <span>🔁 Wiederkehrendes Produkt</span>
         </label>
+
+        <PriceComparison productName={name} />
 
         <div className="sheet-actions">
           <button className="btn-text" onClick={onClose}>

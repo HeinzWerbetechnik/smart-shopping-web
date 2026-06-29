@@ -1,4 +1,6 @@
 import { PRIORITY_COLORS, type ListItem } from '../types'
+import { usePriceStore } from '../store/usePriceStore'
+import { cheapestFor, formatPrice } from '../lib/prices'
 
 interface Props {
   item: ListItem
@@ -14,6 +16,9 @@ function formatDue(iso: string): string {
 
 /** Eine Artikelzeile in der Detailansicht. */
 export function ListItemRow({ item, onToggle, onEdit, onDelete }: Props) {
+  const entries = usePriceStore((s) => s.entries)
+  const cheapest = cheapestFor(entries, item.name)
+
   const subtitle = [
     item.quantity || null,
     item.dueDate ? `fällig ${formatDue(item.dueDate)}` : null,
@@ -33,6 +38,11 @@ export function ListItemRow({ item, onToggle, onEdit, onDelete }: Props) {
       <div className="item-main" onClick={onEdit}>
         <div className="item-name">{item.name}</div>
         {subtitle && <div className="item-sub">{subtitle}</div>}
+        {cheapest && (
+          <div className="price-badge">
+            🏷️ {cheapest.store} · {formatPrice(cheapest.price)}
+          </div>
+        )}
       </div>
       <div className="item-flags">
         {item.isRecurring && <span title="Wiederkehrend">🔁</span>}
